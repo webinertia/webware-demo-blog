@@ -1,0 +1,59 @@
+<?php
+/** @var array<string, mixed> $post */
+/** @var list<array<string, mixed>> $comments */
+/** @var list<array<string, mixed>> $related */
+$tags = is_array($post['tags'] ?? null) ? $post['tags'] : [];
+$this->headTitle((string) $post['title']);
+?>
+<article class="demo-post-full">
+    <header class="demo-post-full-header">
+        <h1><?= $this->escapeHtml((string) $post['title']) ?></h1>
+        <p class="demo-post-meta">
+            by <?= $this->escapeHtml((string) $post['author']) ?>
+            on <?= $this->escapeHtml((string) $post['published_at']) ?>
+        </p>
+        <?php if ([] !== $tags): ?>
+            <ul class="demo-tag-list">
+                <?php foreach ($tags as $tag): ?>
+                    <?php if (is_array($tag)): ?>
+                        <li class="demo-tag"><?= $this->escapeHtml((string) ($tag['name'] ?? '')) ?></li>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    </header>
+
+    <div class="demo-post-body">
+        <?= nl2br($this->escapeHtml((string) $post['body'])) ?>
+    </div>
+
+    <?php if ('' !== (string) $post['author_bio']): ?>
+        <aside class="demo-author-bio">
+            <strong>About <?= $this->escapeHtml((string) $post['author']) ?></strong>
+            <p><?= $this->escapeHtml((string) $post['author_bio']) ?></p>
+        </aside>
+    <?php endif; ?>
+
+    <section id="comments" class="demo-section">
+        <h2><?= count($comments) ?> comments</h2>
+        <?php foreach ($comments as $comment): ?>
+            <?= $this->partial('demo::partials/comment', ['comment' => $comment]) ?>
+        <?php endforeach; ?>
+    </section>
+
+    <?php if ([] !== $related): ?>
+        <aside class="demo-section">
+            <h2>Related posts</h2>
+            <ul class="demo-related-list">
+                <?php foreach ($related as $item): ?>
+                    <li>
+                        <a href="<?= $this->url('posts.detail', ['slug' => $item['slug']]) ?>">
+                            <?= $this->escapeHtml((string) $item['title']) ?>
+                        </a>
+                        <span class="demo-post-meta">by <?= $this->escapeHtml((string) $item['author']) ?>, <?= (int) $item['comments'] ?> comments</span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </aside>
+    <?php endif; ?>
+</article>

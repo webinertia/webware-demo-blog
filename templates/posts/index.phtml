@@ -1,0 +1,27 @@
+<?php
+/** @var list<array<string, mixed>> $posts */
+$this->headTitle('Posts');
+?>
+<section class="demo-section">
+    <header class="demo-section-header">
+        <hgroup>
+            <h1>Latest posts</h1>
+            <p><?= (int) $total ?> published posts, page <?= (int) $page ?> of <?= (int) $pages ?>.</p>
+        </hgroup>
+        <a class="demo-button" href="<?= $this->url('dashboard') ?>">Async dashboard</a>
+    </header>
+
+    <?php foreach ($posts as $post): ?>
+        <?= $this->partial('demo::partials/post-card', ['post' => $post]) ?>
+    <?php endforeach; ?>
+
+    <nav class="demo-pager" aria-label="Pagination">
+        <?php if ((int) $page > 1): ?>
+            <a href="<?= $this->url('posts.list', [], ['page' => (int) $page - 1]) ?>">Newer posts</a>
+        <?php endif; ?>
+        <span>Page <?= (int) $page ?> / <?= (int) $pages ?></span>
+        <?php if ((int) $page < (int) $pages): ?>
+            <a href="<?= $this->url('posts.list', [], ['page' => (int) $page + 1]) ?>">Older posts</a>
+        <?php endif; ?>
+    </nav>
+</section>

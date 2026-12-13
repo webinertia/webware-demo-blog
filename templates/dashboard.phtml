@@ -1,0 +1,120 @@
+<?php
+/** @var array<string, mixed> $timings */
+/** @var array<string, mixed> $totals */
+/** @var list<array<string, mixed>> $topAuthors */
+/** @var list<array<string, mixed>> $topTags */
+/** @var list<array<string, mixed>> $busiestDays */
+/** @var list<array<string, mixed>> $recentComments */
+$parallel = 'parallel' === $mode;
+$this->headTitle('Async dashboard');
+?>
+<section class="demo-section">
+    <header class="demo-section-header">
+        <hgroup>
+            <h1>Async dashboard</h1>
+            <p>
+                Five independent aggregate queries run
+                <strong><?= $parallel ? 'concurrently' : 'serially' ?></strong>
+                on the pooled connection, in <?= number_format((float) $elapsed_ms, 2) ?> ms wall clock.
+            </p>
+        </hgroup>
+        <?php if ($parallel): ?>
+            <a class="demo-button" href="<?= $this->url('dashboard', [], ['mode' => 'serial']) ?>">Run serially</a>
+        <?php else: ?>
+            <a class="demo-button" href="<?= $this->url('dashboard') ?>">Run concurrently</a>
+        <?php endif; ?>
+    </header>
+
+    <table class="demo-table">
+        <thead>
+            <tr>
+                <th>Query</th>
+                <th>Elapsed</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($timings as $name => $ms): ?>
+                <tr>
+                    <td><?= $this->escapeHtml((string) $name) ?></td>
+                    <td><?= number_format((float) $ms, 2) ?> ms</td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th>Wall clock</th>
+                <th><?= number_format((float) $elapsed_ms, 2) ?> ms</th>
+            </tr>
+        </tfoot>
+    </table>
+</section>
+
+<div class="demo-grid">
+    <section class="demo-section">
+        <h2>Totals</h2>
+        <ul class="demo-stat-list">
+            <?php foreach ($totals as $label => $value): ?>
+                <li><span><?= $this->escapeHtml((string) $label) ?></span><strong><?= (int) $value ?></strong></li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+
+    <section class="demo-section">
+        <h2>Top authors</h2>
+        <table class="demo-table">
+            <thead><tr><th>Author</th><th>Posts</th><th>Comments</th></tr></thead>
+            <tbody>
+                <?php foreach ($topAuthors as $author): ?>
+                    <tr>
+                        <td><?= $this->escapeHtml((string) $author['author']) ?></td>
+                        <td><?= (int) $author['posts'] ?></td>
+                        <td><?= (int) $author['comments'] ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="demo-section">
+        <h2>Top tags</h2>
+        <table class="demo-table">
+            <thead><tr><th>Tag</th><th>Posts</th></tr></thead>
+            <tbody>
+                <?php foreach ($topTags as $tag): ?>
+                    <tr>
+                        <td><?= $this->escapeHtml((string) $tag['tag']) ?></td>
+                        <td><?= (int) $tag['posts'] ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="demo-section">
+        <h2>Busiest days</h2>
+        <table class="demo-table">
+            <thead><tr><th>Day</th><th>Comments</th></tr></thead>
+            <tbody>
+                <?php foreach ($busiestDays as $day): ?>
+                    <tr>
+                        <td><?= $this->escapeHtml((string) $day['day']) ?></td>
+                        <td><?= (int) $day['comments'] ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="demo-section">
+        <h2>Recent comments</h2>
+        <ul class="demo-related-list">
+            <?php foreach ($recentComments as $comment): ?>
+                <li>
+                    <strong><?= $this->escapeHtml((string) $comment['author']) ?></strong>
+                    on <?= $this->escapeHtml((string) $comment['post']) ?>
+                    <span class="demo-post-meta"><?= $this->escapeHtml((string) $comment['created_at']) ?></span>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+</div>

@@ -1,0 +1,26 @@
+<?php
+/** @var array<string, mixed> $post */
+$tags = is_array($post['tags'] ?? null) ? $post['tags'] : [];
+?>
+<article class="demo-post-card">
+    <header class="demo-post-card-header">
+        <h2>
+            <a href="<?= $this->url('posts.detail', ['slug' => $post['slug']]) ?>">
+                <?= $this->escapeHtml((string) $post['title']) ?>
+            </a>
+        </h2>
+        <p class="demo-post-meta">
+            by <?= $this->escapeHtml((string) $post['author']) ?>
+            on <?= $this->escapeHtml((string) $post['published_at']) ?>
+            &middot; <a href="<?= $this->url('posts.detail', ['slug' => $post['slug']]) ?>#comments"><?= (int) $post['comments'] ?> comments</a>
+        </p>
+    </header>
+    <p class="demo-post-excerpt"><?= $this->escapeHtml((string) $post['excerpt']) ?></p>
+    <?php if ([] !== $tags): ?>
+        <ul class="demo-tag-list">
+            <?php foreach ($tags as $tag): ?>
+                <li class="demo-tag"><?= $this->escapeHtml((string) $tag) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+</article>

@@ -1,0 +1,10 @@
+<?php
+/** @var array<string, mixed> $comment */
+?>
+<article class="demo-comment">
+    <header class="demo-comment-header">
+        <strong><?= $this->escapeHtml((string) $comment['author']) ?></strong>
+        <span class="demo-comment-date"><?= $this->escapeHtml((string) $comment['created_at']) ?></span>
+    </header>
+    <p><?= $this->escapeHtml((string) $comment['body']) ?></p>
+</article>
